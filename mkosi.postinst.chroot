@@ -3,18 +3,19 @@ set -e
 
 USERNAME=mecha
 
-useradd -m -s /bin/bash "$USERNAME"
-
-# From mkosi.env. Unset leaves the account locked, not a known default.
-if [ -n "${MECHA_USER_PASSWORD:-}" ]; then
-    echo "$USERNAME:$MECHA_USER_PASSWORD" | chpasswd
-else
-    passwd -l "$USERNAME"
+# From mkosi.env. Required: there is no default password, and an account
+# without a usable one can't unlock its own session.
+if [ -z "${MECHA_USER_PASSWORD:-}" ]; then
+    echo "MECHA_USER_PASSWORD must be set (see README.md)" >&2
+    exit 1
 fi
 
-usermod -aG wheel "$USERNAME"
+useradd -m -s /bin/bash "$USERNAME"
+echo "$USERNAME:$MECHA_USER_PASSWORD" | chpasswd
 
-# From mkosi.env. Unset falls back to tap-to-unlock.
+usermod -aG wheel,video "$USERNAME"
+
+# From mkosi.env. Unset, the lock screen asks for the account password.
 if [ -n "${MECHANIX_LOCKSCREEN_PIN:-}" ]; then
     case "$MECHANIX_LOCKSCREEN_PIN" in
         [0-9][0-9][0-9][0-9]) ;;

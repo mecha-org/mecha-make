@@ -65,8 +65,9 @@ jobs:
           restore-keys: |
             mkosi-pkg-${{ runner.os }}-
 
-      # 4. Configure CI credentials from repo secrets. Unset secrets fall
-      # back to secure defaults: the mecha user ships locked, no PIN (tap-to-unlock).
+      # 4. Configure CI credentials from repo secrets. The user password is
+      # required (the build fails without it); without a PIN, the lock screen
+      # asks for the password.
       - name: Configure CI credentials
         env:
           CI_MECHA_USER_PASSWORD: ${{ secrets.CI_MECHA_USER_PASSWORD }}
