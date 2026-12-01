@@ -37,14 +37,14 @@ The root account is disabled.
 
 A regular user named `mecha` is created during the build.
 
-To set a password for development:
+The build needs its password, and fails without one:
 
 ```sh
 echo "MECHA_USER_PASSWORD=YOUR_PASSWORD" > mkosi.env
 chmod 600 mkosi.env
 ```
 
-`mechanix-lockscreen`'s PIN if left unset, the lockscreen falls back to tap-to-unlock. To provision a PIN on built images, add it to `mkosi.env`:
+The lock screen (part of `mechanix-launcher`) unlocks with a PIN, or with the account password if no PIN is set. To provision a PIN on built images, add it to `mkosi.env`:
 
 ```sh
 echo "MECHANIX_LOCKSCREEN_PIN=YOUR_4_DIGIT_PIN" >> mkosi.env
