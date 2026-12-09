@@ -1,0 +1,4 @@
+# The Comet's panel: the greeter's and every account's default, which the
+# user's own setting overrides.
+[output]
+scale = 2.75
