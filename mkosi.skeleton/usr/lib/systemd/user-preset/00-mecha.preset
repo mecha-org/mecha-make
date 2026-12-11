@@ -1,3 +1,6 @@
 enable mechanix-session-service.service
 enable mxconf.service
 enable mxsearch.service
+# The Secret Service: oo7 ships no D-Bus activation file, so it starts
+# with the session or not at all.
+enable oo7-daemon.service
