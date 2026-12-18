@@ -1,0 +1,2 @@
+# Let the IW61x SDIO Wi-Fi on usdhc1 wake the system (WoWLAN)
+SUBSYSTEM=="platform", KERNEL=="30b40000.mmc", ACTION=="add|bind", TEST=="power/wakeup", ATTR{power/wakeup}="enabled"
