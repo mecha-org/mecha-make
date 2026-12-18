@@ -2,10 +2,7 @@
 # Let greetd pick an available VT
 vt = "next"
 
+# The Mechanix greeter: the password logs in to the Mechanix session.
 [default_session]
-command = "agreety --cmd /bin/sh"
+command = "/usr/bin/mechanix-greeter-session"
 user = "greetd"
-
-[initial_session]
-command = "/usr/bin/mechanix-session"
-user = "mecha"
