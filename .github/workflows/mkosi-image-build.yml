@@ -20,6 +20,8 @@ jobs:
     env:
       MKOSI_OUTPUT: mechanix-os.raw
       IMAGE_PREFIX: mechanix-os
+      # mecha-org/linux Actions run that built this branch's kernel RPMs.
+      KERNEL_RUN_ID: "52061044351"
 
     steps:
       # 1. Checkout repo (instead of git clone)
@@ -38,6 +40,7 @@ jobs:
             systemd \
             systemd-repart \
             git \
+            gh \
             python3 \
             wget \
             util-linux \
@@ -82,6 +85,12 @@ jobs:
           if [ -n "${CI_MECHANIX_LOCKSCREEN_PIN}" ]; then
             printf 'MECHANIX_LOCKSCREEN_PIN=%s\n' "${CI_MECHANIX_LOCKSCREEN_PIN}" >> mkosi.env
           fi
+
+      # The canary repo's kernel is excluded on this branch
+      - name: Fetch kernel RPMs
+        env:
+          GH_TOKEN: ${{ secrets.KERNEL_ARTIFACTS_TOKEN || github.token }}
+        run: ./fetch-kernel.sh "${KERNEL_RUN_ID}"
 
       # 5. Compute a single timestamp for this run, used as the image's
       # own IMAGE_VERSION (stamped into /etc/os-release)

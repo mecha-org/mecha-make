@@ -17,6 +17,9 @@ mkosi.tools/*
 
 mkosi.cache/*
 !mkosi.cache/.gitkeep
+# Kernel RPMs fetched by fetch-kernel.sh
+mkosi.packages/
+
 mkosi.pkgcache/*
 !mkosi.pkgcache/.gitkeep
 

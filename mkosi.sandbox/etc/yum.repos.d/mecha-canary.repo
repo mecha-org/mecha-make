@@ -7,3 +7,5 @@ repo_gpgcheck=1
 gpgkey=https://pkg.mecha.so/keys/mecha-signing-key.asc
 # dnf5: a lower priority number wins, so this repo is preferred over Fedora's own (default 99) for custom-built kernel/firmware/etc. packages.
 priority=1
+# This branch needs a specific kernel, fetched into mkosi.packages/ by fetch-kernel.sh. Everything else still comes from this repo.
+excludepkgs=kernel*
