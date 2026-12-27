@@ -114,3 +114,12 @@ chmod +x run-qemu.sh
 
 The comet image exposes a USB ethernet gadget (`usb0` = `172.16.42.1/24`) on
 the USB-C/PD port. Use `ssh mecha@172.16.42.1` to connect to the device. Only enabled for the comet profile.
+
+## Kernel
+
+This branch does not use the kernel from the Mecha canary repo (it is excluded in `mkosi.sandbox/etc/yum.repos.d/mecha-canary.repo`).
+
+```sh
+./fetch-kernel.sh 52061044351        # Fedora 45 RPMs from that run
+./build.sh
+```
