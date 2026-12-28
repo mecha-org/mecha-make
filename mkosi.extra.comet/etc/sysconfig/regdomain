@@ -1,0 +1,2 @@
+# Wi-Fi regulatory country, read by setregdomain. Overrides the timezone lookup.
+COUNTRY=FR
