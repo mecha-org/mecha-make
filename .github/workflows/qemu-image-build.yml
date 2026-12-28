@@ -23,7 +23,7 @@ jobs:
           dnf -y update
           dnf -y install \
             python3 \
-            pipx \
+            mkosi \
             systemd \
             systemd-repart \
             git \
@@ -35,12 +35,6 @@ jobs:
             tar \
             distribution-gpg-keys \
             fedora-repos
-
-      - name: Install mkosi
-        run: |
-          set -euxo pipefail
-          pipx install git+https://github.com/systemd/mkosi.git
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       # Configure the mecha user's password from a repo secret. If CI_MECHA_USER_PASSWORD isn't configured, the build
       # falls back to the secure default: the mecha user ships locked.
