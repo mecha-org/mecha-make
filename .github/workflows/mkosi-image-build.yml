@@ -21,7 +21,7 @@ jobs:
       MKOSI_OUTPUT: mechanix-os.raw
       IMAGE_PREFIX: mechanix-os
       # mecha-org/linux Actions run that built this branch's kernel RPMs.
-      KERNEL_RUN_ID: "52515947064"
+      KERNEL_RUN_ID: "52694407757"
 
     steps:
       # 1. Checkout repo (instead of git clone)
